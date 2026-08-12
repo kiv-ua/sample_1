@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOONJAR — Rice Ferment Glow Essence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --porcelain:#FAF6EF;
+    --porcelain-2:#F1EADC;
+    --ink:#211E1A;
+    --ink-soft:#4A453D;
+    --jade:#57715F;
+    --jade-deep:#33473C;
+    --jade-pale:#DDE6DE;
+    --gold:#C9A876;
+    --gold-soft:#E4D3AF;
+    --line:rgba(33,30,26,0.12);
+    --radius:2px;
+    --maxw:1180px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  body{
+    background:var(--porcelain);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--jade-deep);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    line-height:1.08;
+  }
+  em{font-style:italic; font-weight:400; color:var(--jade-deep);}
+
+  :focus-visible{
+    outline:2px solid var(--jade);
+    outline-offset:3px;
+  }
+
+  /* ---------- Portfolio note strip ---------- */
+  .portfolio-strip{
+    background:var(--ink);
+    color:var(--porcelain-2);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.04em;
+    text-align:center;
+    padding:9px 16px;
+  }
+  .portfolio-strip strong{color:var(--gold-soft); font-weight:500;}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,246,239,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 0;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    letter-spacing:0.02em;
+  }
+  .logo svg{width:26px; height:26px;}
+  nav ul{
+    display:flex; gap:34px; list-style:none;
+    font-size:14px; font-weight:600;
+  }
+  nav ul a{
+    text-decoration:none;
+    position:relative;
+    padding-bottom:3px;
+  }
+  nav ul a::after{
+    content:""; position:absolute; left:0; bottom:0;
+    width:0; height:1px; background:var(--jade);
+    transition:width .3s var(--ease);
+  }
+  nav ul a:hover::after{width:100%;}
+  .nav-cta{
+    font-size:13px; font-weight:700;
+    letter-spacing:0.03em;
+    background:var(--ink);
+    color:var(--porcelain);
+    padding:10px 20px;
+    border:1px solid var(--ink);
+    text-decoration:none;
+    transition:background .25s var(--ease), color .25s var(--ease);
+  }
+  .nav-cta:hover{background:transparent; color:var(--ink);}
+  .nav-links-mobile{display:none;}
+  @media (max-width:800px){
+    nav ul{display:none;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:88px 0 60px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:40px;
+    align-items:center;
+  }
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; gap:56px;}
+    .hero{padding:56px 0 40px;}
+  }
+
+  .hero h1{
+    font-size:clamp(40px, 5.4vw, 68px);
+    margin:22px 0 24px;
+  }
+  .hero-lede{
+    max-width:440px;
+    color:var(--ink-soft);
+    font-size:17px;
+    margin-bottom:34px;
+  }
+  .hero-actions{
+    display:flex; align-items:center; gap:22px; flex-wrap:wrap;
+    margin-bottom:40px;
+  }
+  .btn-primary{
+    background:var(--jade-deep);
+    color:var(--porcelain);
+    border:1px solid var(--jade-deep);
+    font-weight:700; font-size:14px; letter-spacing:0.02em;
+    padding:15px 28px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:10px;
+    transition:background .25s var(--ease), transform .25s var(--ease);
+  }
+  .btn-primary:hover{background:var(--jade); transform:translateY(-1px);}
+  .price-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .price-tag b{color:var(--ink); font-size:16px;}
+
+  .hero-meta{
+    display:flex; gap:28px; flex-wrap:wrap;
+    padding-top:26px;
+    border-top:1px solid var(--line);
+  }
+  .hero-meta div{font-size:13px; color:var(--ink-soft);}
+  .hero-meta b{
+    display:block; font-family:'Fraunces', serif; font-size:22px; color:var(--ink); font-weight:500;
+  }
+
+  /* Jar illustration */
+  .jar-stage{
+    position:relative;
+    display:flex; justify-content:center; align-items:center;
+    min-height:420px;
+  }
+  .jar-stage svg{width:min(340px, 78vw); height:auto;}
+  .jar-glow{
+    position:absolute;
+    width:340px; height:340px;
+    background:radial-gradient(circle, rgba(201,168,118,0.35) 0%, rgba(201,168,118,0) 68%);
+    filter:blur(4px);
+    animation:pulse 6s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1); opacity:0.8;}
+    50%{transform:scale(1.08); opacity:1;}
+  }
+  .jar-caption{
+    position:absolute; bottom:6px; left:50%; transform:translateX(-50%);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+
+  /* ---------- Trust bar ---------- */
+  .trustbar{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--porcelain-2);
+  }
+  .trustbar .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 32px; flex-wrap:wrap; gap:16px;
+  }
+  .trustbar span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Section shell ---------- */
+  section{padding:104px 0;}
+  @media (max-width:640px){section{padding:68px 0;}}
+  .section-head{
+    max-width:600px; margin-bottom:60px;
+  }
+  .section-head h2{
+    font-size:clamp(30px, 3.6vw, 44px);
+    margin-top:16px;
+  }
+  .section-head p{
+    color:var(--ink-soft); margin-top:16px; font-size:16px; max-width:480px;
+  }
+
+  /* ---------- Ferment story (signature scroll section) ---------- */
+  .ferment{
+    background:var(--ink);
+    color:var(--porcelain-2);
+    position:relative;
+  }
+  .ferment .eyebrow{color:var(--gold-soft);}
+  .ferment .eyebrow::before{background:var(--gold-soft);}
+  .ferment .section-head h2{color:var(--porcelain);}
+  .ferment .section-head p{color:rgba(241,234,220,0.65);}
+
+  .ferment-layout{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:60px;
+    align-items:start;
+  }
+  @media (max-width:900px){
+    .ferment-layout{grid-template-columns:1fr;}
+  }
+
+  .jar-sticky{
+    position:sticky;
+    top:110px;
+    display:flex; flex-direction:column; align-items:center;
+    gap:22px;
+  }
+  .jar-sticky svg{width:220px;}
+  .jar-percent{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:0.08em;
+    color:var(--gold-soft);
+    text-align:center;
+  }
+  .jar-percent b{
+    font-family:'Fraunces', serif; font-size:32px; display:block; color:var(--porcelain); font-weight:400;
+  }
+
+  .stage-list{
+    display:flex; flex-direction:column;
+  }
+  .stage{
+    display:grid;
+    grid-template-columns:74px 1fr;
+    gap:24px;
+    padding:36px 0;
+    border-top:1px solid rgba(241,234,220,0.14);
+    opacity:0.35;
+    transform:translateY(10px);
+    transition:opacity .6s var(--ease), transform .6s var(--ease);
+  }
+  .stage:last-child{border-bottom:1px solid rgba(241,234,220,0.14);}
+  .stage.in-view{opacity:1; transform:translateY(0);}
+  .stage-day{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; color:var(--gold-soft);
+    padding-top:4px;
+  }
+  .stage h3{
+    color:var(--porcelain); font-size:22px; font-weight:500; margin-bottom:10px;
+  }
+  .stage p{
+    color:rgba(241,234,220,0.68); font-size:15px; max-width:480px;
+  }
+
+  /* ---------- Efficacy / stats ---------- */
+  .efficacy-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:800px){ .efficacy-grid{grid-template-columns:repeat(2,1fr);} }
+  .stat-card{
+    background:var(--porcelain);
+    padding:36px 28px;
+  }
+  .stat-card b{
+    font-family:'Fraunces', serif;
+    font-size:44px; font-weight:400;
+    display:block; color:var(--jade-deep);
+  }
+  .stat-card span{
+    font-size:13px; color:var(--ink-soft); display:block; margin-top:8px;
+  }
+
+  /* before/after */
+  .compare{
+    margin-top:70px;
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:640px){ .compare{grid-template-columns:1fr;} }
+  .compare-panel{
+    background:var(--porcelain-2);
+    padding:50px 40px;
+    position:relative;
+  }
+  .compare-panel .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .compare-panel h4{
+    font-family:'Fraunces', serif; font-weight:500; font-size:24px; margin:14px 0 12px;
+  }
+  .compare-panel ul{list-style:none; font-size:14px; color:var(--ink-soft);}
+  .compare-panel ul li{padding:4px 0; display:flex; gap:8px;}
+  .compare-panel ul li::before{content:"—"; color:var(--ink-soft);}
+  .compare-panel.after{background:var(--jade-pale);}
+  .compare-panel.after h4{color:var(--jade-deep);}
+  .compare-panel.after ul li::before{content:"✓"; color:var(--jade);}
+
+  /* ---------- Ritual ---------- */
+  .ritual-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:2px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  @media (max-width:800px){ .ritual-grid{grid-template-columns:1fr;} }
+  .ritual-card{
+    background:var(--porcelain);
+    padding:46px 40px;
+  }
+  .ritual-card .eyebrow{margin-bottom:20px;}
+  .ritual-card ol{
+    counter-reset:step;
+    list-style:none;
+    margin-top:22px;
+  }
+  .ritual-card ol li{
+    counter-increment:step;
+    display:grid;
+    grid-template-columns:30px 1fr;
+    gap:12px;
+    padding:14px 0;
+    border-top:1px solid var(--line);
+    font-size:15px;
+    color:var(--ink-soft);
+  }
+  .ritual-card ol li::before{
+    content:counter(step);
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--gold);
+    font-size:13px;
+  }
+  .ritual-card ol li:last-child{border-bottom:1px solid var(--line);}
+
+  /* ---------- Texture strip ---------- */
+  .texture{
+    background:var(--jade-deep);
+    color:var(--porcelain);
+  }
+  .texture .wrap{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+  }
+  @media (max-width:800px){ .texture .wrap{grid-template-columns:1fr; gap:30px;} }
+  .texture h2{color:var(--porcelain); font-size:clamp(28px,3.2vw,40px);}
+  .texture p{color:rgba(250,246,239,0.72); margin-top:16px; max-width:420px;}
+  .texture-visual{
+    aspect-ratio:4/3;
+    border-radius:50% 50% 46% 46% / 60% 60% 40% 40%;
+    background:
+      radial-gradient(circle at 32% 28%, rgba(250,246,239,0.55), rgba(250,246,239,0.05) 45%),
+      linear-gradient(135deg, #e9dcc0, #cdb98a);
+    box-shadow: inset 0 0 60px rgba(33,30,26,0.15);
+  }
+
+  /* ---------- Reviews ---------- */
+  .reviews-head{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:52px; flex-wrap:wrap;
+  }
+  .rating-summary{
+    display:flex; align-items:center; gap:18px;
+  }
+  .rating-summary b{
+    font-family:'Fraunces', serif; font-size:56px; font-weight:400; color:var(--jade-deep);
+  }
+  .rating-summary .stars{color:var(--gold); font-size:16px; letter-spacing:2px;}
+  .rating-summary small{color:var(--ink-soft); font-size:13px; display:block; margin-top:4px;}
+
+  .review-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  @media (max-width:900px){ .review-grid{grid-template-columns:1fr;} }
+  .review-card{
+    background:var(--porcelain); padding:32px 28px;
+  }
+  .review-card .stars{color:var(--gold); font-size:13px; letter-spacing:2px; margin-bottom:14px;}
+  .review-card p{font-size:15px; color:var(--ink-soft); margin-bottom:18px;}
+  .review-card .who{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink); display:flex; justify-content:space-between;
+    border-top:1px solid var(--line); padding-top:14px;
+  }
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background:var(--porcelain-2);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    text-align:center;
+  }
+  .cta-band h2{font-size:clamp(30px,4vw,48px); margin-bottom:20px;}
+  .cta-band p{color:var(--ink-soft); max-width:440px; margin:0 auto 32px;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:70px 0 40px;}
+  .footer-grid{
+    display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px;
+    padding-bottom:50px; border-bottom:1px solid var(--line);
+  }
+  @media (max-width:800px){ .footer-grid{grid-template-columns:1fr 1fr; row-gap:36px;} }
+  .footer-grid h5{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:16px;
+  }
+  .footer-grid ul{list-style:none; font-size:14px;}
+  .footer-grid ul li{margin-bottom:10px;}
+  .footer-grid a{text-decoration:none;}
+  .footer-grid a:hover{color:var(--jade);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; padding-top:26px; flex-wrap:wrap; gap:12px;
+  }
+  .footer-bottom p{font-size:12px; color:var(--ink-soft);}
+
+  ::selection{background:var(--jade-pale); color:var(--jade-deep);}
+</style>
+</head>
+<body>
+
+<div class="portfolio-strip">
+  CONCEPT CASE STUDY — <strong>fictional product</strong>, designed for portfolio demonstration only, not a real store
+</div>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <ellipse cx="50" cy="86" rx="26" ry="6" fill="#33473C" opacity="0.15"/>
+        <path d="M32 30 C32 20 40 12 50 12 C60 12 68 20 68 30 C68 40 78 46 78 58 C78 76 66 88 50 88 C34 88 22 76 22 58 C22 46 32 40 32 30 Z" fill="#57715F"/>
+        <ellipse cx="42" cy="42" rx="9" ry="6" fill="#F1EADC" opacity="0.45"/>
+      </svg>
+      MOONJAR
+    </a>
+    <ul>
+      <li><a href="#story">The Ferment</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#ritual">Ritual</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Add to Bag</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Rice Ferment Essence · 90-Day Batch</div>
+        <h1>Skin, left to <em>ripen</em>,<br>not rushed.</h1>
+        <p class="hero-lede">A single-ingredient rice ferment, aged 90 days in stoneware the old way — then filtered into one essence that carries the glow, none of the grain.</p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn-primary">Add to Bag →</a>
+          <div class="price-tag"><b>€38</b> · 120 ml</div>
+        </div>
+        <div class="hero-meta">
+          <div><b>90</b>days fermented</div>
+          <div><b>1</b>ingredient, no filler</div>
+          <div><b>4.8</b>/5 · 2,140 ratings</div>
+        </div>
+      </div>
+
+      <div class="jar-stage">
+        <div class="jar-glow" aria-hidden="true"></div>
+        <svg viewBox="0 0 300 340" aria-label="Illustration of a Korean moon jar, the product's signature vessel shape">
+          <defs>
+            <linearGradient id="jarBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F1EADC"/>
+              <stop offset="100%" stop-color="#E4D3AF"/>
+            </linearGradient>
+            <radialGradient id="jarSheen" cx="30%" cy="24%" r="45%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="150" cy="318" rx="70" ry="12" fill="#211E1A" opacity="0.08"/>
+          <path d="M108 60 C108 34 126 16 150 16 C174 16 192 34 192 60
+                   C192 88 224 108 224 158 C224 240 194 300 150 300
+                   C106 300 76 240 76 158 C76 108 108 88 108 60 Z"
+                fill="url(#jarBody)" stroke="#C9A876" stroke-width="1.5"/>
+          <path d="M108 60 C108 34 126 16 150 16 C174 16 192 34 192 60
+                   C192 88 224 108 224 158 C224 240 194 300 150 300
+                   C106 300 76 240 76 158 C76 108 108 88 108 60 Z"
+                fill="url(#jarSheen)"/>
+          <path d="M96 108 C88 128 84 142 84 158" stroke="#33473C" stroke-width="1" opacity="0.18" fill="none"/>
+        </svg>
+        <div class="jar-caption">Batch No. 09 — Rice Ferment</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trustbar">
+    <div class="wrap">
+      <span>Dermatologically tested</span>
+      <span>Fragrance-free</span>
+      <span>Small-batch, stoneware fermented</span>
+      <span>Recyclable amber glass</span>
+    </div>
+  </div>
+
+  <!-- FERMENT STORY -->
+  <section class="ferment" id="story">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Why 90 days</div>
+        <h2>The jar does the work.<br>We just wait.</h2>
+        <p>Every batch starts as raw rice and water, sealed in unglazed stoneware. Nothing is added to speed it up. Scroll to follow one batch through its ninety days.</p>
+      </div>
+
+      <div class="ferment-layout">
+        <div class="jar-sticky">
+          <svg viewBox="0 0 220 250" aria-hidden="true">
+            <defs>
+              <clipPath id="fillClip">
+                <rect id="fillRect" x="40" y="250" width="140" height="0"/>
+              </clipPath>
+            </defs>
+            <path id="jarOutline" d="M80 44 C80 25 93 12 110 12 C127 12 140 25 140 44
+                     C140 65 164 80 164 116 C164 176 143 220 110 220
+                     C77 220 56 176 56 116 C56 80 80 65 80 44 Z"
+                  fill="none" stroke="rgba(241,234,220,0.35)" stroke-width="1.5"/>
+            <g clip-path="url(#fillClip)">
+              <path d="M80 44 C80 25 93 12 110 12 C127 12 140 25 140 44
+                       C140 65 164 80 164 116 C164 176 143 220 110 220
+                       C77 220 56 176 56 116 C56 80 80 65 80 44 Z"
+                    fill="#C9A876"/>
+            </g>
+          </svg>
+          <div class="jar-percent"><b id="fillPercent">0%</b>fermentation<br>complete</div>
+        </div>
+
+        <div class="stage-list">
+          <div class="stage" data-fill="8">
+            <div class="stage-day">Day 000</div>
+            <div>
+              <h3>Rice and water, sealed</h3>
+              <p>No starter, no shortcuts. Just washed rice steeped in filtered water inside an unglazed onggi jar, which breathes just enough to let fermentation begin on its own.</p>
+            </div>
+          </div>
+          <div class="stage" data-fill="30">
+            <div class="stage-day">Day 020</div>
+            <div>
+              <h3>Natural yeasts take hold</h3>
+              <p>Wild yeast and lactic acid bacteria — the same culture behind makgeolli — start breaking the rice down into amino acids, peptides, and a soft, sour-sweet ferment.</p>
+            </div>
+          </div>
+          <div class="stage" data-fill="55">
+            <div class="stage-day">Day 045</div>
+            <div>
+              <h3>The liquid clarifies</h3>
+              <p>What was cloudy begins to settle and lighten. This is the stage our lab watches closest — the amino acid content peaks and the ferment turns from harsh to skin-ready.</p>
+            </div>
+          </div>
+          <div class="stage" data-fill="80">
+            <div class="stage-day">Day 070</div>
+            <div>
+              <h3>Cold filtration, three times</h3>
+              <p>The ferment is filtered through cloth and stone at low temperature, three passes, to remove sediment and grain protein without heating away what matters.</p>
+            </div>
+          </div>
+          <div class="stage" data-fill="100">
+            <div class="stage-day">Day 090</div>
+            <div>
+              <h3>Bottled as one essence</h3>
+              <p>What's left is a single, unblended ferment — no synthetic humectants, no added fragrance. Just what ninety days in stoneware produced on its own.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What it changes</div>
+        <h2>Measured over eight weeks of daily use</h2>
+        <p>Self-assessment study, 62 participants, twice-daily use for 8 weeks. Individual results vary with skin type and routine.</p>
+      </div>
+
+      <div class="efficacy-grid">
+        <div class="stat-card"><b>91%</b><span>reported smoother skin texture</span></div>
+        <div class="stat-card"><b>86%</b><span>noticed improved radiance</span></div>
+        <div class="stat-card"><b>78%</b><span>saw fewer visible pores</span></div>
+        <div class="stat-card"><b>8 wks</b><span>average time to visible change</span></div>
+      </div>
+
+      <div class="compare">
+        <div class="compare-panel before">
+          <div class="tag">Before</div>
+          <h4>Where most people start</h4>
+          <ul>
+            <li>Dull, uneven tone by midday</li>
+            <li>Rough texture around cheeks and nose</li>
+            <li>Makeup sits unevenly on dry patches</li>
+          </ul>
+        </div>
+        <div class="compare-panel after">
+          <div class="tag">After 8 weeks</div>
+          <h4>What the study reported</h4>
+          <ul>
+            <li>Softer, more even-looking skin tone</li>
+            <li>Smoother surface texture to the touch</li>
+            <li>Better makeup wear through the day</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEXTURE -->
+  <section class="texture">
+    <div class="wrap">
+      <div class="texture-visual" aria-hidden="true"></div>
+      <div>
+        <div class="eyebrow" style="color:#E4D3AF;">Texture</div>
+        <h2>Thin as water,<br>gone in one press</h2>
+        <p>No film, no stickiness. It sinks in fast enough to layer under anything else in your routine, and light enough for two daily coats without ever feeling heavy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RITUAL -->
+  <section id="ritual">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">How to use</div>
+        <h2>Two ways to apply it</h2>
+      </div>
+      <div class="ritual-grid">
+        <div class="ritual-card">
+          <div class="eyebrow">Daily · AM &amp; PM</div>
+          <h3 style="font-size:22px; font-weight:500;">Everyday layering</h3>
+          <ol>
+            <li>Pat 3–4 drops onto cleansed skin</li>
+            <li>Press gently until fully absorbed</li>
+            <li>Follow with moisturizer as usual</li>
+          </ol>
+        </div>
+        <div class="ritual-card">
+          <div class="eyebrow">Weekly · 2–3×</div>
+          <h3 style="font-size:22px; font-weight:500;">Seven-skin layering</h3>
+          <ol>
+            <li>Apply a thin layer, let it absorb</li>
+            <li>Repeat 5–7 times, waiting between each</li>
+            <li>Skip moisturizer that night if skin feels full</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="reviews-head">
+        <div>
+          <div class="eyebrow">Reviews</div>
+          <div class="rating-summary" style="margin-top:16px;">
+            <b>4.8</b>
+            <div>
+              <div class="stars">★★★★★</div>
+              <small>Based on 2,140 verified ratings</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Took about three weeks before I noticed anything, then it was obvious — my skin just looks less tired. Sinks in fast, no scent."</p>
+          <div class="who"><span>Hana K.</span><span>Verified buyer</span></div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"I do the seven-skin method on Sundays. Skin feels genuinely plumper by Monday. Bottle lasts a long time too."</p>
+          <div class="who"><span>Wiktoria S.</span><span>Verified buyer</span></div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★☆</div>
+          <p>"Simple formula, does what it says. Wish the bottle was bigger for the price, but I'll repurchase."</p>
+          <div class="who"><span>Noora L.</span><span>Verified buyer</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band" id="cta">
+    <div class="wrap">
+      <h2>Give it ninety days.<br><em>It already has.</em></h2>
+      <p>120 ml, aged in stoneware, filtered three times, bottled once.</p>
+      <a href="#" class="btn-primary">Add to Bag — €38</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo" style="margin-bottom:14px;">
+          <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" style="width:22px;height:22px;">
+            <path d="M32 30 C32 20 40 12 50 12 C60 12 68 20 68 30 C68 40 78 46 78 58 C78 76 66 88 50 88 C34 88 22 76 22 58 C22 46 32 40 32 30 Z" fill="#57715F"/>
+          </svg>
+          MOONJAR
+        </a>
+        <p style="color:var(--ink-soft); font-size:14px; max-width:280px; margin-top:14px;">One ferment, aged the slow way. A concept skincare brand created as a design portfolio case study.</p>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#story">The Ferment</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#ritual">Ritual</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Studio</h5>
+        <ul>
+          <li><a href="#">About this case study</a></li>
+          <li><a href="#">More projects</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Moonjar. Concept design for portfolio purposes only.</p>
+      <p>Design case study — not an active store</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal ferment stages as they enter view + drive jar fill
+  const stages = document.querySelectorAll('.stage');
+  const fillRect = document.getElementById('fillRect');
+  const fillPercentEl = document.getElementById('fillPercent');
+  const jarHeight = 208; // usable fill height inside the jar viewBox
+  const jarTop = 250;
+
+  let currentFill = 0;
+
+  const setFill = (pct) => {
+    if (pct === currentFill) return;
+    currentFill = pct;
+    const h = (pct / 100) * jarHeight;
+    fillRect.setAttribute('y', jarTop - h);
+    fillRect.setAttribute('height', h);
+    fillPercentEl.textContent = Math.round(pct) + '%';
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        const pct = parseFloat(entry.target.dataset.fill);
+        if (pct > currentFill) setFill(pct);
+      }
+    });
+  }, { threshold: 0.5, rootMargin: '0px 0px -10% 0px' });
+
+  stages.forEach(s => observer.observe(s));
+
+  // Reset fill if user scrolls back above the story section
+  const storySection = document.getElementById('story');
+  const resetObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
+        setFill(0);
+        stages.forEach(s => s.classList.remove('in-view'));
+      }
+    });
+  }, { threshold: 0 });
+  resetObserver.observe(storySection);
+</script>
+
+</body>
+</html>
